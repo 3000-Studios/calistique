@@ -89,7 +89,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.9.5",
-    "stripe": "^20.4.1",
+    "stripe": "^23.3.0",
     "three": "^0.183.2",
     "vite": "^8.0.8"
   },
