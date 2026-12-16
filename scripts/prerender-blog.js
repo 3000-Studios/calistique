@@ -80,11 +80,7 @@ function renderPage(shell, { title, description, canonical, type = 'website', in
       `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n</head>`,
     )
   }
-  if (/<div id="root">\s*<\/div>/.test(html)) {
-    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${inner}</div>`)
-  } else {
-    html = html.replace('<div id="root">', `<div id="root">${inner}`)
-  }
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${inner}</div>`)
   return html
 }
 
@@ -234,4 +230,74 @@ writePage(
   }),
 )
 
-console.log(`prerender-blog: wrote /blog index, ${posts.length} post pages, /about`)
+
+const privacyInner = `<article class="prose-page">
+      <header class="prose-header">
+        <h1>Privacy Policy</h1>
+        <p class="prose-sub">Last updated: September 27, 2026.</p>
+        <p class="prose-lead">Calistique respects your privacy. This policy explains what information we collect when you visit calistique.xyz, how we use it, and the choices you have.</p>
+      </header>
+      <section class="prose-section">
+        <h2>Information we collect</h2>
+        <p>If you contact us through our contact form, we receive your name, email address, and message contents, used only to respond. Automatically collected: device/browser info, pages visited, approximate location (city/region), cookie data. We do not collect sensitive personal information and do not sell personal information.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Cookies and advertising</h2>
+        <p>We use cookies for basic functionality and to understand site usage. This site displays ads served by Google AdSense and partners, which may use cookies — including the Google advertising cookie (DoubleClick/DART) — to serve ads based on your visits to this and other sites. Opt out of personalized ads at Google Ads Settings (google.com/settings/ads) or aboutads.info/choices. You can control cookies in your browser settings.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Analytics</h2>
+        <p>We may use privacy-conscious analytics to understand aggregate usage; data is aggregated and does not identify individuals.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Data retention</h2>
+        <p>Contact messages are kept only as long as needed to respond. You may request deletion of your message at any time via the contact form.</p>
+      </section>
+    </article>`
+
+writePage(
+  'privacy',
+  renderPage(shell, {
+    title: 'Privacy Policy | Calistique',
+    description:
+      'How Calistique collects, uses, and protects information when you visit calistique.xyz, including cookies and Google AdSense advertising disclosure.',
+    canonical: `${SITE_URL}/privacy`,
+    inner: privacyInner,
+  }),
+)
+
+const termsInner = `<article class="prose-page">
+      <header class="prose-header">
+        <h1>Terms of Use</h1>
+        <p class="prose-sub">Last updated: September 27, 2026.</p>
+        <p class="prose-lead">By accessing calistique.xyz you agree to these Terms. If you do not agree, please do not use the site.</p>
+      </header>
+      <section class="prose-section">
+        <h2>Informational content only</h2>
+        <p>All content is provided for general informational purposes only and reflects our editorial opinions at the time of publication. We strive for accuracy but do not guarantee completeness; content may become outdated. Nothing here constitutes professional advice.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Intellectual property</h2>
+        <p>All articles and site content are owned by 3000 Studios. You may share links and quote brief excerpts with attribution; republishing full articles without permission is not allowed.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Acceptable use</h2>
+        <p>Do not misuse the site, attempt to disrupt it, or scrape content at abusive rates.</p>
+      </section>
+      <section class="prose-section">
+        <h2>Limitation of liability</h2>
+        <p>The site is provided "as is" without warranties. To the maximum extent permitted by law, we are not liable for damages arising from your use of the site.</p>
+      </section>
+    </article>`
+
+writePage(
+  'terms',
+  renderPage(shell, {
+    title: 'Terms of Use | Calistique',
+    description: 'Terms of use for calistique.xyz, published by 3000 Studios.',
+    canonical: `${SITE_URL}/terms`,
+    inner: termsInner,
+  }),
+)
+
+console.log(`prerender-blog: wrote /blog index, ${posts.length} post pages, /about, /privacy, /terms`)

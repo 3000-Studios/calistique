@@ -138,6 +138,9 @@ Allow: /
 Disallow: /admin
 Disallow: /api
 
+User-agent: Mediapartners-Google
+Allow: /
+
 Sitemap: ${SITE_URL}/sitemap.xml
 `
   await fs.writeFile(path.join(publicDir, 'robots.txt'), content, 'utf8')
