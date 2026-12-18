@@ -116,6 +116,6 @@
     "wrangler": "^4.77.0"
   },
   "optionalDependencies": {
-    "@rollup/rollup-win32-x64-msvc": "^4.60.0"
+    "@rollup/rollup-win32-x64-msvc": "^4.71.1"
   }
 }
